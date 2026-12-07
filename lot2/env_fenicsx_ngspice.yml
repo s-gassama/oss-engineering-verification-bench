@@ -1,0 +1,3 @@
+name: banc-fenicsx
+channels: [conda-forge]
+dependencies: [python=3.12.16, fenics-dolfinx=0.11.0, petsc=3.25.6, mpich=5.0.1, gmsh=4.15.2, python-gmsh=4.15.2, ngspice=41]

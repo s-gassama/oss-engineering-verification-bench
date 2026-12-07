@@ -1,0 +1,9 @@
+oss-engineering-verification-bench
+https://github.com/s-gassama/oss-engineering-verification-bench
+Copyright 2026 Salimou Gassama
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository contains verification scripts and their recorded results only. The third-party
+tools it exercises (scikit-fem, scikit-rf, Z3, python-control, CoolProp, FEniCSx, Gmsh, ngspice,
+OpenModelica, FMPy, code_aster, MOOSE) are not redistributed here and keep their own licenses.

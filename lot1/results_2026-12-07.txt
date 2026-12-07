@@ -1,0 +1,10 @@
+PASS | A1 conduction, T max                       | scikit-fem                   | valeur 0.625 | ref 0.625 | ecart 1.69e-14 | tol 1e-06 | P2 exacte pour une solution parabolique
+PASS | A2 thermo-elastique, uy au sommet          | scikit-fem                   | valeur 0.000156 | ref 0.000156 | ecart 3.28e-13 | tol 1e-06 | champ lineaire, exact
+PASS | A2 thermo-elastique, sigma_xx moyen        | scikit-fem                   | valeur -2.4e+08 | ref -2.4e+08 | ecart 1.24e-16 | tol 1e-06 | dispersion relative 1.6e-14
+PASS | A3 console, fleche en bout                 | scikit-fem                   | valeur 2.01173e-05 | ref 2.0156e-05 | ecart 1.92e-03 | tol 2e-02 | encastrement complet : ecart attendu de l'ordre du pourcent
+PASS | B1 filtre RC, S21 sur 1 MHz a 1 GHz        | scikit-rf                    | valeur 3.52738e-16 | ref 0 | ecart 3.53e-16 | tol 1e-12 | ecart absolu max sur 201 points (reference : matrice ABCD)
+PASS | C1 automate d'armement, surete prouvee     | Z3                           | valeur 1 | ref 1 | ecart 0.00e+00 | tol 0e+00 | induction : base et pas inductif
+PASS | C2 temoin negatif : raccourci fautif detecte | Z3                           | valeur 0 | ref 0 | ecart 0.00e+00 | tol 0e+00 | induction : base et pas inductif
+PASS | D1 second ordre, depassement (%)           | python-control               | valeur 37.2068 | ref 37.2326 | ecart 6.93e-04 | tol 5e-03 | reference : formule du second ordre sous-amorti
+PASS | E1 eau, temperature de saturation a 1 atm (K) | CoolProp                     | valeur 373.124 | ref 373.124 | ecart 7.93e-07 | tol 3e-05 | reference IAPWS-95 : 373.124 K
+BILAN : 9/9 PASS

@@ -1,0 +1,14 @@
+PASS | F1 barre thermo-elastique, uy au sommet        | FEniCSx        | valeur 0.000156 | ref 0.000156 | ecart 1.72e-11 | tol 1e-06 | meme cas que A2 (scikit-fem)
+PASS | F2 plaque trouee de Kirsch, Kt = sxx(0,a)/s_inf | FEniCSx + Gmsh | valeur 3.03024 | ref 3 | ecart 1.01e-02 | tol 3e-02 | plaque finie 30a : Kt attendu legerement au-dessus de 3
+PASS | S1 Butterworth ordre 3, attenuation a fc (dB)  | ngspice        | valeur -3.0103 | ref -3.0103 | ecart 3.32e-09 | tol 1e-03 | 
+PASS | S1 Butterworth ordre 3, attenuation a 2 fc (dB) | ngspice        | valeur -18.1291 | ref -18.1291 | ecart 4.17e-11 | tol 1e-03 | 
+BILAN : 4/4 PASS
+
+PASS | M1 FMU Model Exchange + CVODE, T(tau)          | OpenModelica + FMPy  | valeur 7.68199e-07 | ref 0 | ecart 7.68e-07 | tol 1e-05 | erreur relative sur l'echauffement a t = RC
+PASS | M2 FMU Co-Simulation, ordre de convergence     | OpenModelica + FMPy  | valeur 1.0003 | ref 1 | ecart 3.01e-04 | tol 2e-02 | ordre 1 : integrateur Euler explicite du FMU CS (erreurs 2.91e-04 et 1.46e-04)
+PASS | M3 FMU Co-Simulation, pas 0.05 s, T(tau)       | OpenModelica + FMPy  | valeur 0.000145524 | ref 0 | ecart 1.46e-04 | tol 1e-03 | erreur relative sur l'echauffement a t = RC
+PASS | A4 barre thermo-elastique, uy au sommet        | code_aster           | valeur 0.000156 | ref 0.000156 | ecart 0.00e+00 | tol 1e-06 | uniformite : min 1.560000e-04, max 1.560000e-04
+PASS | A4 barre thermo-elastique, sigma_xx moyen      | code_aster           | valeur -2.4e+08 | ref -2.4e+08 | ecart 0.00e+00 | tol 1e-06 | 
+PASS | A5 barre thermo-elastique (def. planes), uy au sommet | MOOSE                | valeur 0.000222857 | ref 0.000222857 | ecart 2.71e-12 | tol 1e-06 | 
+PASS | A5 barre thermo-elastique (def. planes), sigma_xx | MOOSE                | valeur -3.42857e+08 | ref -3.42857e+08 | ecart 8.34e-15 | tol 1e-06 | 
+BILAN : 7/7 PASS

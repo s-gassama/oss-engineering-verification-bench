@@ -1,0 +1,3 @@
+name: banc-code-aster
+channels: [conda-forge]
+dependencies: [code-aster=18.1.17]
