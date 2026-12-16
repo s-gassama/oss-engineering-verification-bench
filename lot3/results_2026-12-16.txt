@@ -1,0 +1,15 @@
+PASS | N1 OpenMC MG, milieu infini a 1 groupe, k_inf    | OpenMC 0.16.0      | valeur 1.25 | ref 1.25 | ecart 3.55e-15 | tol 1.0e-12 | variance nulle attendue : ecart-type rendu nan
+PASS | N2 OpenMC MG, milieu infini a 2 groupes, k_inf   | OpenMC 0.16.0      | valeur 1.16681 | ref 1.16667 | ecart 1.24e-04 | tol 1.1e-03 | tolerance 4 ecarts-types (sigma = 3.2e-04)
+PASS | C1 barre thermo-elastique, uy au sommet          | CalculiX           | valeur 0.000156 | ref 0.000156 | ecart 0.00e+00 | tol 1.0e-06 | 21 noeuds, min 1.560000e-04 max 1.560000e-04
+PASS | C1 barre thermo-elastique, sigma_xx moyen        | CalculiX           | valeur -2.4e+08 | ref -2.4e+08 | ecart 0.00e+00 | tol 1.0e-06 | 640 points d'integration
+PASS | P1 coupure du mode O : |P(omega_O)|, ions inclus | PlasmaPy 2026.2.0  | valeur 4.70839e-12 | ref 0 | ecart 4.71e-12 | tol 1.0e-09 | f_O = 28.397 GHz ; sans les ions, residu m_e/m_D = 2.72e-04
+PASS | P2 coupure droite du mode X : |R(omega_R)|       | PlasmaPy 2026.2.0  | valeur 0.00010537 | ref 0 | ecart 1.05e-04 | tol 1.0e-03 | f_R = 45.65 GHz ; ions inclus, d'ou un residu de l'ordre de m_e/m_D
+PASS | P3 coupure gauche du mode X : |L(omega_L)|       | PlasmaPy 2026.2.0  | valeur 0.000704616 | ref 0 | ecart 7.05e-04 | tol 1.0e-03 | f_L = 17.66 GHz
+PASS | P4 resonance hybride haute : |S(omega_UH)|       | PlasmaPy 2026.2.0  | valeur 0.000138157 | ref 0 | ecart 1.38e-04 | tol 1.0e-03 | f_UH = 39.87 GHz
+PASS | M1 champ axial de 50 spires, 4 points            | Magpylib 6.3.0     | valeur 1.77822e-16 | ref 0 | ecart 1.78e-16 | tol 1.0e-09 | B(0) = 19.5108 mT
+BILAN : 9/9 PASS
+
+PASS | F1 Poiseuille plan, u_max / U                    | OpenFOAM simpleFoam | valeur 1.49813 | ref 1.49906 | ecart 6.24e-04 | tol 2.0e-03 | cellule centrale y = 0.05125 m, Re = 10
+PASS | F2 Poiseuille plan, profil (ecart max / u_max)   | OpenFOAM simpleFoam | valeur 0.000623439 | ref 0 | ecart 6.23e-04 | tol 2.0e-03 | x = 1.495 m, 40 cellules
+PASS | F3 Poiseuille plan, gradient de pression         | OpenFOAM simpleFoam | valeur -0.11985 | ref -0.12 | ecart 1.25e-03 | tol 5.0e-03 | entre x = 1.00 et 1.80 m
+BILAN : 3/3 PASS

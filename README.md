@@ -2,7 +2,7 @@
 
 Before an open-source tool goes into an engineering deliverable, it should reproduce a result whose answer is known. This repository holds small, scripted checks of that kind: each case compares a tool's output against an analytical or standardized reference and prints PASS or FAIL with the measured error. Exit code 0 means every case passed.
 
-Status on December 7, 2026: **20/20 PASS** (lot 1: 9/9, lot 2: 11/11). Recorded outputs are in `lot1/results_2026-12-07.txt` and `lot2/results_2026-12-07.txt`.
+Status on December 16, 2026: **32/32 PASS** (lot 1: 9/9, lot 2: 11/11, lot 3: 12/12). Recorded outputs are in `lot*/results_*.txt`. Lot 1 is re-run by GitHub Actions on every push and every Monday.
 
 ## What is checked
 
@@ -22,8 +22,15 @@ Status on December 7, 2026: **20/20 PASS** (lot 1: 9/9, lot 2: 11/11). Recorded 
 | Same model, Co-Simulation FMU: convergence order | OpenModelica 1.27.2 + FMPy 0.3.32 | order 1 expected | 1.0003 | 2e-2 |
 | Thermo-elastic bar | code_aster 18.1.17 | same as above | 0 ; 0 | 1e-6 |
 | Thermo-elastic bar, plane strain | MOOSE 2026.11.27 | (1+ν)/(1−ν) α ΔT h ; −E α ΔT/(1−ν) | 2.7e-12 ; 8.3e-15 | 1e-6 |
+| Infinite medium, 1 group, k∞ | OpenMC 0.16.0 (multigroup) | νΣf/Σa = 1.25 | 3.6e-15 | 1e-12 |
+| Infinite medium, 2 groups, k∞ | OpenMC 0.16.0 (multigroup) | (νΣf1 + νΣf2 Σs12/Σa2)/(Σa1 + Σs12) | 1.2e-4 | 4σ = 1.1e-3 |
+| Thermo-elastic bar | CalculiX 2.24 | same as above | 0 ; 0 | 1e-6 |
+| Cold plasma, O-mode cutoff with ions | PlasmaPy 2026.2.0 | P(ω) = 0 at ω² = ω_pe² + ω_pi² | 4.7e-12 | 1e-9 |
+| Cold plasma, X-mode R and L cutoffs, upper hybrid | PlasmaPy 2026.2.0 | electron-only closed forms | ≤ 7.0e-4 | 1e-3 |
+| On-axis field of 50 coaxial loops | Magpylib 6.3.0 | exact sum of single-loop fields | 1.8e-16 | 1e-9 |
+| Plane Poiseuille flow, Re = 10 | OpenFOAM v2412 (simpleFoam) | u_max/U = 3/2 ; dp/dx = −12νU/h² | 6.2e-4 ; 1.3e-3 | 2e-3 ; 5e-3 |
 
-The same thermo-elastic case passes identically in scikit-fem, FEniCSx, code_aster and MOOSE. Kt = 3.030 is consistent with the finite plate width used (hole diameter over width = 1/15).
+The same thermo-elastic case passes identically in scikit-fem, FEniCSx, code_aster, MOOSE and CalculiX. Kt = 3.030 is consistent with the finite plate width used (hole diameter over width = 1/15).
 
 ## Pitfalls found while building the bench
 
@@ -34,6 +41,9 @@ None of these is a bug in the tools; each one produces a wrong number without an
 3. **Inductive proofs (Z3).** The safety property alone ("armed implies preflight passed") is not inductive; it must be strengthened. The faulty variant is kept as a negative witness so that the proof cannot pass vacuously.
 4. **Gmsh to code_aster.** Gmsh numbers physical groups per dimension, so a surface, a line and a point can all carry tag 1. code_aster's GMSH reader then merged groups: the top-edge node group contained a bottom-corner node and the mean displacement was off by 9 % while the field itself was right. Give physical groups unique tags across all dimensions.
 5. **OpenModelica Co-Simulation FMUs** integrate with explicit Euler at the communication step (measured order 1.000; 0.3 % error at a 1 s step for a 100 s time constant). For published results, prefer a Model Exchange FMU integrated by the importer, or set the solver at export.
+
+6. **OpenMC, zero variance.** In a one-group infinite medium every history returns exactly νΣf/Σa, so the standard deviation of k is undefined (NaN). A test written as "within n sigma" fails on an exact answer; handle that case separately.
+7. **Cold plasma, ions and the O-mode cutoff.** With ions in the model the O-mode cutoff sits at √(ω_pe² + ω_pi²), not at ω_pe. The offset is m_e/m_D, 2.7e-4 for deuterium, which makes an electron-only reference look wrong by exactly that amount.
 
 ## Running it
 
@@ -48,6 +58,8 @@ Lot 2 (conda-forge, Linux or WSL2), one environment per tool family, pinned in `
     micromamba run -n banc-fenicsx python lot2/lot2_fenicsx_ngspice.py
     # then create env_code_aster, env_openmodelica and env_moose, and run
     OMC=... RUN_ASTER=... GMSH_PY=... MOOSE_EXE=... python lot2/lot2_modelica_aster_moose.py   # needs fmpy
+
+Lot 3 (conda-forge): `micromamba create -f lot3/env_lot3_fusion.yml`, then `python lot3/lot3_fusion.py`; for OpenFOAM, `FOAM_BASHRC=<env>/etc/bashrc python lot3/lot3_openfoam_poiseuille.py`.
 
 Script comments and printed labels are in French.
 
@@ -67,3 +79,7 @@ Script comments and printed labels are in French.
 12. Timoshenko, S. P., and Goodier, J. N. (1970). *Theory of Elasticity*, 3rd ed. McGraw-Hill. ISBN 978-0-07-064720-4.
 13. Pilkey, W. D., and Pilkey, D. F. (2008). *Peterson's Stress Concentration Factors*, 3rd ed. Wiley. ISBN 978-0-470-04824-5. https://doi.org/10.1002/9780470211106
 14. Zverev, A. I. (2005). *Handbook of Filter Synthesis*. Wiley. ISBN 978-0-471-74942-4.
+15. Romano, P. K. et al. (2015). OpenMC: A state-of-the-art Monte Carlo code for research and development. *Annals of Nuclear Energy*, 82, 90–97. https://doi.org/10.1016/j.anucene.2014.07.048
+16. Stix, T. H. (1992). *Waves in Plasmas*. American Institute of Physics. ISBN 978-0-88318-859-0.
+17. Ortner, M., and Coliado Bandeira, L. G. (2020). Magpylib: A free Python package for magnetic field computation. *SoftwareX*, 11, 100466. https://doi.org/10.1016/j.softx.2020.100466
+18. Weller, H. G., Tabor, G., Jasak, H., and Fureby, C. (1998). A tensorial approach to computational continuum mechanics using object-oriented techniques. *Computers in Physics*, 12(6), 620–631. https://doi.org/10.1063/1.168744

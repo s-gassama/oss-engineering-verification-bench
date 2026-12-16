@@ -1,0 +1,17 @@
+name: lot1-verification
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"   # every Monday: catches regressions in upstream releases
+  workflow_dispatch:
+jobs:
+  lot1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r lot1/requirements.txt
+      - run: python lot1/banc_outils_libres.py
