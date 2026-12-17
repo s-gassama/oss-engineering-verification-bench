@@ -2,7 +2,7 @@
 
 Before an open-source tool goes into an engineering deliverable, it should reproduce a result whose answer is known. This repository holds small, scripted checks of that kind: each case compares a tool's output against an analytical or standardized reference and prints PASS or FAIL with the measured error. Exit code 0 means every case passed.
 
-Status on December 16, 2026: **32/32 PASS** (lot 1: 9/9, lot 2: 11/11, lot 3: 12/12). Recorded outputs are in `lot*/results_*.txt`. Lot 1 is re-run by GitHub Actions on every push and every Monday.
+Status on December 17, 2026: **34/34 PASS** (lot 1: 9/9, lot 2: 11/11, lot 3: 12/12, lot 4: 2/2). Recorded outputs are in `lot*/results_*.txt`. Lots 1 and 3 are re-run by GitHub Actions on every push and every Monday; lot 4 needs evaluated nuclear data and runs on a workstation.
 
 ## What is checked
 
@@ -29,8 +29,10 @@ Status on December 16, 2026: **32/32 PASS** (lot 1: 9/9, lot 2: 11/11, lot 3: 12
 | Cold plasma, X-mode R and L cutoffs, upper hybrid | PlasmaPy 2026.2.0 | electron-only closed forms | ≤ 7.0e-4 | 1e-3 |
 | On-axis field of 50 coaxial loops | Magpylib 6.3.0 | exact sum of single-loop fields | 1.8e-16 | 1e-9 |
 | Plane Poiseuille flow, Re = 10 | OpenFOAM v2412 (simpleFoam) | u_max/U = 3/2 ; dp/dx = −12νU/h² | 6.2e-4 ; 1.3e-3 | 2e-3 ; 5e-3 |
+| Steady conduction, peak temperature | Elmer 9.0 | q/(8k) | 0 | 1e-6 |
+| Godiva bare sphere, ICSBEP HEU-MET-FAST-001, k_eff | OpenMC 0.16.0 + ENDF/B-VIII.0 | 1.0000 ± 0.0010 | C/E − 1 = −41 pcm (σ_MC = 41 pcm) | ±500 pcm |
 
-The same thermo-elastic case passes identically in scikit-fem, FEniCSx, code_aster, MOOSE and CalculiX. Kt = 3.030 is consistent with the finite plate width used (hole diameter over width = 1/15).
+The same thermo-elastic case passes identically in scikit-fem, FEniCSx, code_aster, MOOSE and CalculiX. Godiva's model uses a bare sphere of 8.7404 cm radius (IRDFF-II, section 13) with atom densities U234 4.9184e-4, U235 4.4994e-2, U238 2.4984e-3 /b-cm. Kt = 3.030 is consistent with the finite plate width used (hole diameter over width = 1/15).
 
 ## Pitfalls found while building the bench
 
@@ -59,6 +61,8 @@ Lot 2 (conda-forge, Linux or WSL2), one environment per tool family, pinned in `
     # then create env_code_aster, env_openmodelica and env_moose, and run
     OMC=... RUN_ASTER=... GMSH_PY=... MOOSE_EXE=... python lot2/lot2_modelica_aster_moose.py   # needs fmpy
 
+Lot 4 (Linux or WSL2, with OpenMC, ENDF/B-VIII.0 data and Elmer installed): `bash lot4/lancer_lot4.sh`, or `python3 lot4/lot4_wsl.py` with `OPENMC_CROSS_SECTIONS` set. The Elmer case builds its own mesh with ElmerGrid.
+
 Lot 3 (conda-forge): `micromamba create -f lot3/env_lot3_fusion.yml`, then `python lot3/lot3_fusion.py`; for OpenFOAM, `FOAM_BASHRC=<env>/etc/bashrc python lot3/lot3_openfoam_poiseuille.py`.
 
 Script comments and printed labels are in French.
@@ -83,3 +87,5 @@ Script comments and printed labels are in French.
 16. Stix, T. H. (1992). *Waves in Plasmas*. American Institute of Physics. ISBN 978-0-88318-859-0.
 17. Ortner, M., and Coliado Bandeira, L. G. (2020). Magpylib: A free Python package for magnetic field computation. *SoftwareX*, 11, 100466. https://doi.org/10.1016/j.softx.2020.100466
 18. Weller, H. G., Tabor, G., Jasak, H., and Fureby, C. (1998). A tensorial approach to computational continuum mechanics using object-oriented techniques. *Computers in Physics*, 12(6), 620–631. https://doi.org/10.1063/1.168744
+19. Trkov, A. et al. (2020). IRDFF-II: A New Neutron Metrology Library. *Nuclear Data Sheets*, 163, 1–108. https://doi.org/10.1016/j.nds.2019.12.001
+20. OECD/NEA. *International Handbook of Evaluated Criticality Safety Benchmark Experiments*, NEA/NSC/DOC(95)03, evaluation HEU-MET-FAST-001.

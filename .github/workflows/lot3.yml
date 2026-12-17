@@ -1,0 +1,20 @@
+name: lot3-fusion-verification
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "43 6 * * 1"   # every Monday, after lot 1
+  workflow_dispatch:
+jobs:
+  lot3:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: lot3/env_lot3_fusion.yml
+          cache-environment: true
+      - run: python lot3/lot3_fusion.py

@@ -1,0 +1,3 @@
+PASS | E1 Elmer, conduction stationnaire, T max   | Elmer                      | valeur 0.625 | ref 0.625 | ecart 0.00e+00 | tol 1.0e-06 | elements quadratiques : solution parabolique exacte
+PASS | O1 Godiva HEU-MET-FAST-001, k_eff          | OpenMC 0.16.0, ENDF/B-VIII.0 | valeur 0.999594 | ref 1 | ecart 4.06e-04 | tol 5.0e-03 | sigma MC = 41 pcm ; C/E - 1 = -41 pcm
+BILAN : 2 PASS, 0 FAIL, 0 SKIP
