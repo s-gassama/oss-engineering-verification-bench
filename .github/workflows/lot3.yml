@@ -8,11 +8,16 @@ on:
 jobs:
   lot3:
     runs-on: ubuntu-latest
+    env:
+      # conda-forge OpenMC links MPICH over UCX; on Azure runners UCX probes the
+      # MANA NIC through verbs and MPI_Init aborts (run 50151395243). One process
+      # needs only shared memory, so keep UCX off verbs.
+      UCX_TLS: self,sm,tcp
     defaults:
       run:
         shell: bash -el {0}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: mamba-org/setup-micromamba@v2
         with:
           environment-file: lot3/env_lot3_fusion.yml
